@@ -306,6 +306,64 @@ if (localStorage.getItem("theme") === "dark") {
 </div>
 </div>
 <!--End VISA Module -->
+
+<!-- =========================== Start RSS SPORTS MODULE ================================= -->
+<div class="module-box sports-widget-panel">
+  <h3 class="module-title">Japanese Sports Headlines</h3>
+  <select id="sports-source-dropdown" class="field">
+  <option value="https://www.japantimes.co.jp/sports/feed/">(Japan Times Sports)</option>
+  <option value="https://news.google.com/rss/search?q=sumo%20OR%20basho%20OR%20rikishi%20OR%20%22grand%20sumo%22&hl=en-US&gl=US&ceid=US:en">Sumo</option>
+  <option value="https://tachiai.org/feed/">Tachiai (sumo blog)</option>
+  <option value="https://feeds.fireside.fm/sumokaboom/rss">Sumo Kaboom (podcast)</option>
+  <option value="https://www.japantimes.co.jp/sports/baseball/feed/">NPB Baseball</option>
+</select>
+  <div id="sports-results">
+    <p class="module-placeholder">Select a feed or wait for load...</p>
+  </div>
+</div>
+<!-- ====================== End Sports Box Above =================================== -->
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const dropdown = document.getElementById("sports-source-dropdown");
+  const resultsContainer = document.getElementById("sports-results");
+  const PROXY_BASE = "https://rss-proxy.gaijinczar.workers.dev/?url=";
+  const MAX_ARTICLES = 5;
+
+  function fetchAndRenderFeed(rssUrl) {
+    if (!rssUrl) {
+      resultsContainer.innerHTML = '<p class="module-placeholder">Select a feed or wait for load...</p>';
+      return;
+    }
+    resultsContainer.innerHTML = '<div class="news-loading">Loading headlines...</div>';
+
+    fetch(PROXY_BASE + encodeURIComponent(rssUrl))
+      .then(res => res.json())
+      .then(data => {
+        if (data.status !== "ok" || !data.items || data.items.length === 0) {
+          resultsContainer.innerHTML = '<div class="news-error">No headlines available.</div>';
+          return;
+        }
+        const articles = data.items.slice(0, MAX_ARTICLES);
+        let html = '<ul class="news-articles-list">';
+        articles.forEach(article => {
+          html += `<li class="news-item"><a href="${article.link}" target="_blank" rel="noopener noreferrer">${article.title}</a></li>`;
+        });
+        html += '</ul>';
+        resultsContainer.innerHTML = html;
+      })
+      .catch(() => {
+        resultsContainer.innerHTML = '<div class="news-error">Could not load sports headlines.</div>';
+      });
+  }
+
+  dropdown.addEventListener("change", (e) => fetchAndRenderFeed(e.target.value));
+
+  if (dropdown.value) {
+    fetchAndRenderFeed(dropdown.value);
+  }
+});
+</script>
 	
 <!-- Train Station Module starts heres  -->
 <div class="module-box">
