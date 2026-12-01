@@ -526,14 +526,16 @@ p {
 }
 
 /* ==================================================== */
-/* NEWS FEED DROPDOWN & RESULTS STYLING                 */
+/* RSS WIDGETS (news + sports)                          */
 /* ==================================================== */
-.news-widget-panel {
+.news-widget-panel,
+.sports-widget-panel {
   display: flex;
   flex-direction: column;
 }
 
-#news-source-dropdown {
+#news-source-dropdown,
+#sports-source-dropdown {
   width: 100%;
   max-width: 100%;
   padding: 6px 8px;
@@ -545,13 +547,10 @@ p {
   background-color: var(--card-background);
   color: var(--ink);
   cursor: pointer;
-  /* These three lines were causing the dropdown to not open properly */
-  /* text-overflow: ellipsis; */
-  /* white-space: nowrap; */
-  /* overflow: hidden; */
 }
 
-#news-results {
+#news-results,
+#sports-results {
   max-height: 380px;
   overflow-y: auto;
   margin-top: 6px;
@@ -564,32 +563,23 @@ p {
   margin: 0;
 }
 
-#news-results .news-item {
+#news-results .news-item,
+#sports-results .news-item {
   padding: 6px 0;
   border-bottom: 1px solid var(--line);
   font-size: 0.85rem;
   line-height: 1.35;
 }
 
-#news-results .news-item:last-child {
+#news-results .news-item:last-child,
+#sports-results .news-item:last-child {
   border-bottom: none;
 }
 
 #news-results a,
-
-#news-results .news-item {
-  padding: 6px 0;
-  border-bottom: 1px solid var(--line);
-  font-size: 0.85rem;
-  line-height: 1.35;
-}
-
-#news-results .news-item:last-child {
-  border-bottom: none;
-}
-
-#news-results a,
-#news-results .news-link {
+#news-results .news-link,
+#sports-results a,
+#sports-results .news-link {
   color: var(--link);
   text-decoration: none;
   display: block;
@@ -597,23 +587,31 @@ p {
 }
 
 #news-results a:hover,
-#news-results .news-link:hover {
+#news-results .news-link:hover,
+#sports-results a:hover,
+#sports-results .news-link:hover {
   color: var(--link-hover);
   text-decoration: underline;
 }
 
-#news-results .news-date {
+#news-results .news-date,
+#sports-results .news-date {
   font-size: 0.75rem;
   color: var(--text-muted);
   margin-top: 2px;
 }
 
 #news-results .news-loading,
-#news-results .news-error {
+#news-results .news-error,
+#sports-results .news-loading,
+#sports-results .news-error {
   margin: 0;
   color: var(--muted);
   font-size: 0.85rem;
 }
+/* ==================================================== */
+/* END RSS WIDGETS (news + sports)                      */
+/* ==================================================== */
 /* ==================================================== */
 /* WEATHER OVERVIEW MODULE (Mobile Optimized)          */
 /* ==================================================== */
